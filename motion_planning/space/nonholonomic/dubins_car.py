@@ -13,7 +13,7 @@ class DubinsCar(NonHolonomicRobot):
 
         self.edge_validity_delta = edge_validity_delta
 
-        self.x_range = [-10, 10]
+        self.x_range: list[float] = [-10, 10]
         self.y_range = [-10, 10]
         self.velocity_range = [-3, 3]
         self.phi_range = [-np.pi / 3, np.pi / 3]
