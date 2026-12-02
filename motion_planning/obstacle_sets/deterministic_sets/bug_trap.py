@@ -28,7 +28,6 @@ class BugTrap(ObstacleSet2d):
 
         super().__init__(obstacles=obstacles, boundary=boundary)
         # TODO: Make Gap Width Configurable
-        # TODO: Add ability to rotate the bugtrap
 
         ox = x_loc
         oy = y_loc
@@ -84,7 +83,6 @@ class BugTrap(ObstacleSet2d):
         for obs in self.obstacles:
             rotated_obstacles.append(affinity.rotate(obs, rot_angle, use_radians=True, origin=(ox, oy)))
         self.obstacles = rotated_obstacles
-
 
         self.critical_points.append(np.array([ox, oy]))
 
