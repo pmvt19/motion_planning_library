@@ -1,5 +1,5 @@
 import numpy as np
-from shapely import Polygon
+from shapely import Polygon, affinity
 
 from motion_planning.obstacle_sets import ObstacleSet2d
 from motion_planning.utils import create_rectangle_geometry, create_rectangle_geometry_anchored
@@ -11,8 +11,9 @@ class BugTrap(ObstacleSet2d):
         x_range: list[float] = [-10.0, 10.0],
         y_range: list[float] = [-10.0, 10.0],
         gap_width: float = 1.5,
-        x_loc: float = 0.0,
+        x_loc: float = 1.0,
         y_loc: float = 0.0,
+        rot_angle: float = 0.0,
     ):
         obstacles = []
 
@@ -78,17 +79,23 @@ class BugTrap(ObstacleSet2d):
             )
         )
 
+        # Rotate BugTrap About the Critical Point
+        rotated_obstacles = []
+        for obs in self.obstacles:
+            rotated_obstacles.append(affinity.rotate(obs, rot_angle, use_radians=True, origin=(ox, oy)))
+        self.obstacles = rotated_obstacles
 
-        self.critical_points.append(np.array([0.0, 0.0]))
+
+        self.critical_points.append(np.array([ox, oy]))
 
 
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
 
-    obst_set = BugTrap(use_legacy=True)
+    obst_set = BugTrap()
     obst_set.draw(plt.gca())
     plt.show()
 
-    obst_set = BugTrap(use_legacy=False)
+    obst_set = BugTrap(rot_angle=3.14/2)
     obst_set.draw(plt.gca())
     plt.show()
