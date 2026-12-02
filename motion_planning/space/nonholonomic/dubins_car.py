@@ -8,7 +8,41 @@ from motion_planning.utils import create_rectangle_geometry, numpystate_distance
 
 
 class DubinsCar(NonHolonomicRobot):
-    def __init__(self, edge_validity_delta: float = 0.05):
+    # def __init__(self, edge_validity_delta: float = 0.05):
+    #     super().__init__()
+
+    #     self.edge_validity_delta = edge_validity_delta
+
+    #     self.x_range: list[float] = [-10.0, 10.0]
+    #     self.y_range: list[float] = [-10.0, 10.0]
+    #     self.velocity_range: list[float] = [-3.0, 3.0]
+    #     self.phi_range: list[float] = [-np.pi / 3, np.pi / 3]
+    #     self.theta_range: list[float] = [0.0, 2 * np.pi]
+
+    #     self.accel_range: list[float] = [-5.0, 5.0]
+    #     self.psi_range: list[float] = [-1.0, 1.0]
+
+    #     self.boundary = create_rectangle_geometry(0, 0, 20, 20)
+
+    #     self.angular_dims_start: int = 4
+
+    #     self.car_width: int = 2
+    #     self.car_length: int = 4
+
+    #     self.dt: float = 0.05
+
+    #     self.control_dim: int = 2
+
+    #     self.state_dims: int = 5 # (X, Y, v, phi, theta)
+    #     self.c_space_lower_bound: np.ndarray = np.array([-10, -10, -3, -np.pi/3, 0.0])
+    #     self.c_space_upper_bound: np.ndarray = np.array([10, 10, 3, np.pi/3, 2*np.pi])
+
+    def __init__(
+        self,
+        edge_validity_delta: float = 0.05,
+        car_width: float = 2.0,
+        car_length: float = 4.0
+    ):
         super().__init__()
 
         self.edge_validity_delta = edge_validity_delta
@@ -26,8 +60,11 @@ class DubinsCar(NonHolonomicRobot):
 
         self.angular_dims_start: int = 4
 
-        self.car_width: int = 2
-        self.car_length: int = 4
+        # self.car_width: int = 2
+        # self.car_length: int = 4
+
+        self.car_width: float = car_width
+        self.car_length: float = car_length
 
         self.dt: float = 0.05
 
