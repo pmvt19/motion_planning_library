@@ -1,7 +1,8 @@
 from .graph import Graph
-from .path import Path, KinodynamicPath
-from .state import NumpyState, AngularNumpyState
 from .tree import Tree
+from .state import NumpyState, AngularNumpyState
+from .path import Path, KinodynamicPath
+
 
 __all__ = [
     Graph,
