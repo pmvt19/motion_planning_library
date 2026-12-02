@@ -13,30 +13,29 @@ class DubinsCar(NonHolonomicRobot):
 
         self.edge_validity_delta = edge_validity_delta
 
-        self.x_range: list[float] = [-10, 10]
-        self.y_range = [-10, 10]
-        self.velocity_range = [-3, 3]
-        self.phi_range = [-np.pi / 3, np.pi / 3]
-        self.theta_range = [0, 2 * np.pi]
+        self.x_range: list[float] = [-10.0, 10.0]
+        self.y_range: list[float] = [-10.0, 10.0]
+        self.velocity_range: list[float] = [-3.0, 3.0]
+        self.phi_range: list[float] = [-np.pi / 3, np.pi / 3]
+        self.theta_range: list[float] = [0.0, 2 * np.pi]
 
-        self.accel_range = [-5, 5]
-        self.psi_range = [-1, 1]
+        self.accel_range: list[float] = [-5.0, 5.0]
+        self.psi_range: list[float] = [-1.0, 1.0]
 
         self.boundary = create_rectangle_geometry(0, 0, 20, 20)
 
-        self.angular_dims_start = 4
+        self.angular_dims_start: int = 4
 
-        self.car_width = 2
-        self.car_length = 4
+        self.car_width: int = 2
+        self.car_length: int = 4
 
-        self.dt = 0.05
+        self.dt: float = 0.05
 
-        self.state_dim = 5
-        self.control_dim = 2
+        self.control_dim: int = 2
 
-        self.state_dims = 5 # (X, Y, v, phi, theta)
-        self.c_space_lower_bound = np.array([-10, -10, -3, -np.pi/3, 0.0])
-        self.c_space_upper_bound = np.array([10, 10, 3, np.pi/3, 2*np.pi])
+        self.state_dims: int = 5 # (X, Y, v, phi, theta)
+        self.c_space_lower_bound: np.ndarray = np.array([-10, -10, -3, -np.pi/3, 0.0])
+        self.c_space_upper_bound: np.ndarray = np.array([10, 10, 3, np.pi/3, 2*np.pi])
 
     def sample_point(self):
         x = np.random.uniform(low=self.x_range[0], high=self.x_range[1])
