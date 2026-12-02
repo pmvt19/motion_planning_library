@@ -6,7 +6,14 @@ from motion_planning.utils import create_rectangle_geometry, create_rectangle_ge
 
 
 class BugTrap(ObstacleSet2d):
-    def __init__(self, x_range=[-10, 10], y_range=[-10, 10], gap_width: float = 1.5):
+    def __init__(
+        self,
+        x_range: list[float] = [-10.0, 10.0],
+        y_range: list[float] = [-10.0, 10.0],
+        gap_width: float = 1.5,
+        x_loc: float = 0.0,
+        y_loc: float = 0.0,
+    ):
         obstacles = []
 
         boundary = Polygon(
@@ -20,24 +27,29 @@ class BugTrap(ObstacleSet2d):
 
         super().__init__(obstacles=obstacles, boundary=boundary)
         # TODO: Make Gap Width Configurable
-        # TODO: Migrate to anchored geometry configuration
-        # TODO: Add ability to rotate and offset the bugtrap
+        # TODO: Add ability to rotate the bugtrap
 
-        ox = 0.0
-        oy = 0.0
+        ox = x_loc
+        oy = y_loc
 
         # Top & Bottom Walls
         self.obstacles.append(
-            create_rectangle_geometry_anchored(x_loc=-3.0+ox, y_loc=3.5+oy, x_width=6, y_length=1)
+            create_rectangle_geometry_anchored(
+                x_loc=-3.0+ox, y_loc=3.5+oy, x_width=6, y_length=1
+            )
         )
 
         self.obstacles.append(
-            create_rectangle_geometry_anchored(x_loc=-3.0+ox, y_loc=-4.5+oy, x_width=6, y_length=1)
+            create_rectangle_geometry_anchored(
+                x_loc=-3.0+ox, y_loc=-4.5+oy, x_width=6, y_length=1
+            )
         )
 
         # Rear Wall
         self.obstacles.append(
-            create_rectangle_geometry_anchored(x_loc=3.0+ox, y_loc=-4.5+oy, x_width=1.0, y_length=9)
+            create_rectangle_geometry_anchored(
+                x_loc=3.0+ox, y_loc=-4.5+oy, x_width=1.0, y_length=9
+            )
         )
 
         # Front Trap Walls
@@ -46,6 +58,7 @@ class BugTrap(ObstacleSet2d):
                 x_loc=-3.5+ox, y_loc=1.0+oy, x_width=0.5, y_length=3.5
             )
         )
+
         self.obstacles.append(
             create_rectangle_geometry_anchored(
                 x_loc=-3.5+ox, y_loc=-4.5+oy, x_width=0.5, y_length=3.5
@@ -58,6 +71,7 @@ class BugTrap(ObstacleSet2d):
                 x_loc=-3.5+ox, y_loc=-1.0+oy, x_width=2.5, y_length=0.5
             )
         )
+
         self.obstacles.append(
             create_rectangle_geometry_anchored(
                 x_loc=-3.5+ox, y_loc=0.5+oy, x_width=2.5, y_length=0.5
