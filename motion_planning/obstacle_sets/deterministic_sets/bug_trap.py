@@ -10,11 +10,13 @@ class BugTrap(ObstacleSet2d):
         self,
         x_range: list[float] = [-10.0, 10.0],
         y_range: list[float] = [-10.0, 10.0],
-        gap_width: float = 1.5,
-        x_loc: float = 1.0,
+        gap_width: float = 1.0,
+        x_loc: float = 0.0,
         y_loc: float = 0.0,
         rot_angle: float = 0.0,
     ):
+        assert gap_width > 0 and gap_width < 6
+
         obstacles = []
 
         boundary = Polygon(
@@ -55,26 +57,26 @@ class BugTrap(ObstacleSet2d):
         # Front Trap Walls
         self.obstacles.append(
             create_rectangle_geometry_anchored(
-                x_loc=-3.5+ox, y_loc=1.0+oy, x_width=0.5, y_length=3.5
+                x_loc=-3.5+ox, y_loc=4.5+oy, x_width=0.5, y_length=-(3.5 + (1.0 - gap_width))
             )
         )
 
         self.obstacles.append(
             create_rectangle_geometry_anchored(
-                x_loc=-3.5+ox, y_loc=-4.5+oy, x_width=0.5, y_length=3.5
+                x_loc=-3.5+ox, y_loc=-4.5+oy, x_width=0.5, y_length=3.5 + (1.0 - gap_width)
             )
         )
 
         # Inner Trap Walls
         self.obstacles.append(
             create_rectangle_geometry_anchored(
-                x_loc=-3.5+ox, y_loc=-1.0+oy, x_width=2.5, y_length=0.5
+                x_loc=-3.5+ox, y_loc=-1.0+oy+(1.0 - gap_width), x_width=2.5, y_length=0.5
             )
         )
 
         self.obstacles.append(
             create_rectangle_geometry_anchored(
-                x_loc=-3.5+ox, y_loc=0.5+oy, x_width=2.5, y_length=0.5
+                x_loc=-3.5+ox, y_loc=0.5+oy+(-(1.0 - gap_width)), x_width=2.5, y_length=0.5
             )
         )
 
@@ -94,6 +96,6 @@ if __name__ == "__main__":
     obst_set.draw(plt.gca())
     plt.show()
 
-    obst_set = BugTrap(rot_angle=3.14/2)
+    obst_set = BugTrap(gap_width=1.0)
     obst_set.draw(plt.gca())
     plt.show()
