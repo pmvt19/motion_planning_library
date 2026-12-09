@@ -30,6 +30,7 @@ class BugTrap(ObstacleSet2d):
 
         super().__init__(obstacles=obstacles, boundary=boundary)
         # TODO: Make Gap Width Configurable
+        # TODO: THE GAP WITH CONFIGURATION IS NOT WORKING FIX THIS
 
         ox = x_loc
         oy = y_loc
