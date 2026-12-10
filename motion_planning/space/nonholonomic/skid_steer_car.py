@@ -11,26 +11,26 @@ class SkidSteerCar(NonHolonomicRobot):
     def __init__(self, edge_validity_delta: float = 0.05):
         super().__init__()
 
-        self.edge_validity_delta = edge_validity_delta
+        self.edge_validity_delta: float = edge_validity_delta
 
-        self.car_width = 1
-        self.car_length = 2
+        self.car_width: float = 1.0
+        self.car_length: float = 2.0
 
-        self.angular_dim_start = 2
+        self.angular_dim_start: int = 2
 
-        self.x_range = [-10, 10]
-        self.y_range = [-10, 10]
-        self.theta_range = [0, 2 * np.pi]
+        self.x_range: list[float] = [-10, 10]
+        self.y_range: list[float] = [-10, 10]
+        self.theta_range: list[float] = [0, 2 * np.pi]
 
-        self.velocity_range = [-3, 3]
-        self.delta_range = [-np.pi, np.pi]
+        self.velocity_range: list[float] = [-3, 3]
+        self.delta_range: list[float] = [-np.pi, np.pi]
 
-        self.state_dim = 3
-        self.control_dim = 2
+        self.state_dim: int = 3
+        self.control_dim: int = 2
 
-        self.state_dims = 3 # (X, Y, theta)
-        self.c_space_lower_bound = np.array([-10, -10, 0.0])
-        self.c_space_upper_bound = np.array([10, 10, 2*np.pi])
+        self.state_dims: int = 3 # (X, Y, theta)
+        self.c_space_lower_bound: np.ndarray = np.array([-10, -10, 0.0])
+        self.c_space_upper_bound: np.ndarray = np.array([10, 10, 2*np.pi])
 
     def sample_point(self):
         x = np.random.uniform(low=self.x_range[0], high=self.x_range[1])
